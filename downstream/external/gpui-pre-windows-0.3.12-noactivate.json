@@ -1,0 +1,12 @@
+{
+  "purpose": "Archival record only; not an active GPUI Kit dependency or source package",
+  "package": "gpui-pre-windows",
+  "version": "0.3.12",
+  "source": "https://static.crates.io/crates/gpui-pre-windows/gpui-pre-windows-0.3.12.crate",
+  "archive_sha256": "7201762420222d5b5ce5bdf0056996199212a3349bfb2457a3a0238c688681f3",
+  "upstream_repository": "https://github.com/zed-industries/zed",
+  "file": "src/events.rs",
+  "match_once": "            // So, let's eagerly activate the window.\n            WM_MOUSEACTIVATE => Some(MA_ACTIVATE as isize),",
+  "replacement": "            // Preserve eager activation for ordinary windows, but respect the\n            // native policy applied by the application's Windows adapter.\n            WM_MOUSEACTIVATE => {\n                let no_activate = unsafe { GetWindowLongPtrW(handle, GWL_EXSTYLE) }\n                    & WS_EX_NOACTIVATE.0 as isize\n                    != 0;\n                Some(if no_activate {\n                    MA_NOACTIVATE\n                } else {\n                    MA_ACTIVATE\n                } as isize)\n            }",
+  "instructions": "Verify the immutable published archive identity and exactly one match before replacing. Preserve Apache-2.0. The application Windows adapter owns live noactivate policy; this message branch interprets it. This archival record is not applied by Cargo in this fork."
+}
